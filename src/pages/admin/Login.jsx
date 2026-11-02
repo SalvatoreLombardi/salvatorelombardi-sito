@@ -10,6 +10,7 @@ import { Button } from '../../ui/Button'
 export function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [mostra, setMostra] = useState(false)
   const [errore, setErrore] = useState(null)
   const [inCorso, setInCorso] = useState(false)
 
@@ -58,17 +59,32 @@ export function Login() {
             <label htmlFor="password" className="mb-2 block text-sm font-medium text-ink-700">
               Password
             </label>
-            <input
-              id="password"
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-ink-200 px-4 py-3 text-[0.9375rem]
-                         transition-colors duration-300 hover:border-ink-300
-                         focus:border-accent-500 focus:outline-none"
-            />
+            <div className="relative">
+              <input
+                id="password"
+                type={mostra ? 'text' : 'password'}
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-lg border border-ink-200 py-3 pl-4 pr-12 text-[0.9375rem]
+                           transition-colors duration-300 hover:border-ink-300
+                           focus:border-accent-500 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setMostra((v) => !v)}
+                aria-label={mostra ? 'Nascondi password' : 'Mostra password'}
+                aria-pressed={mostra}
+                className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-ink-500 transition-colors hover:text-ink-950"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                  {mostra && <path d="M4 4l16 16" />}
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
