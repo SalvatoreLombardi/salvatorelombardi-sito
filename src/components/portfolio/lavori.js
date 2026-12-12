@@ -32,6 +32,31 @@ export const CATEGORIE = [
 
 export const LAVORI = [
   {
+    id: 'ottica-mati',
+    titolo: 'Ottica Máti',
+    categoria: 'web',
+    anno: '2026',
+    descrizione:
+      'Sito vetrina per l’ottica di Marica Raguso, aperta a Gravina in Puglia dal luglio 2025. Il nome viene dal greco μάτι, “occhio”: è anche l’amuleto blu portafortuna. Da qui l’idea del sito. Una montatura in 3D si compone mentre scorri. Le fasce colorate del logo si piegano dietro il vetro delle lenti. Un mati di vetro sale girando, mentre il testo sul nome si accende lettera per lettera. Il sito è in italiano e in inglese, veloce anche su telefono, e non usa cookie di tracciamento.',
+    completa: {
+      intro:
+        'Il sito di un’ottica del territorio: racconta il negozio, i servizi e le persone, e rende facile prenotare una visita o chiedere un’informazione.',
+      punti: [
+        ['Il nome e l’idea', 'Máti viene dal greco μάτι, “occhio”, ed è anche l’amuleto blu portafortuna: da qui nasce tutto il sito.'],
+        ['Animazioni 3D', 'Una montatura in 3D si compone mentre scorri e le fasce colorate del logo si piegano dietro il vetro delle lenti.'],
+        ['Il nome in movimento', 'Un mati di vetro sale girando, mentre il testo sul nome si accende lettera per lettera.'],
+        ['Servizi e catalogo', 'Screening visivo, test visivi, lenti a contatto, montature e lenti, con pagine per gli occhiali da uomo e da donna.'],
+        ['Orari sempre chiari', 'Orario estivo e invernale, aperture speciali delle feste e indicazione di quando il negozio è aperto adesso.'],
+        ['Italiano e inglese', 'Tutto il sito è disponibile in due lingue.'],
+        ['Veloce e rispettoso', 'Veloce anche su telefono e senza cookie di tracciamento, con pagine privacy e cookie.'],
+        ['Visibile su Google', 'Dati strutturati per le ricerche locali e anteprime per i social.'],
+      ],
+    },
+    immagine: '/lavori/ottica-mati.jpg',
+    animazione: '/lavori/ottica-mati-animazioni/index.html',
+    link: 'https://otticamati.it',
+  },
+  {
     id: 'identitario',
     titolo: 'Identitario',
     categoria: ['web', 'grafica'],

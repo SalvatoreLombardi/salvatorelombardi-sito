@@ -1,3 +1,4 @@
+import { posizioneDaRipristinare, ripristina } from '../lib/posizione.js'
 import { Suspense, createContext, lazy, useContext, useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import '@fontsource-variable/bodoni-moda'
@@ -712,7 +713,9 @@ function PaginaChiaro() {
   useEffect(() => {
     const prima = document.body.style.backgroundColor
     document.body.style.backgroundColor = '#E6E4DD'
-    window.scrollTo(0, 0)
+    const y = posizioneDaRipristinare()
+    if (y > 0) ripristina(y)
+    else window.scrollTo(0, 0)
     return () => {
       document.body.style.backgroundColor = prima
     }

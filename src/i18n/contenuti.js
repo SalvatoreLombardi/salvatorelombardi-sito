@@ -64,6 +64,24 @@ const LAVORI_EN = {
       ],
     },
   },
+  'ottica-mati': {
+    descrizione:
+      'A showcase website for the optician of Marica Raguso, open in Gravina in Puglia since July 2025. The name comes from the Greek μάτι, “eye”: it is also the blue good-luck charm. That is where the idea for the site comes from. A 3D frame assembles itself as you scroll. The coloured stripes of the logo bend behind the glass of the lenses. A glass mati rises while spinning, as the text about the name lights up letter by letter. The site is in Italian and English, fast even on mobile, and uses no tracking cookies.',
+    completa: {
+      intro:
+        'The website of a local optician: it tells the story of the shop, its services and its people, and makes it easy to book a visit or ask for information.',
+      punti: [
+        ['The name and the idea', 'Máti comes from the Greek μάτι, “eye”, and is also the blue good-luck charm: the whole site grows from there.'],
+        ['3D animations', 'A 3D frame assembles itself as you scroll and the coloured stripes of the logo bend behind the glass of the lenses.'],
+        ['The name in motion', 'A glass mati rises while spinning, as the text about the name lights up letter by letter.'],
+        ['Services and catalogue', 'Free vision screening, eye tests, contact lenses, frames and lenses, with pages for men’s and women’s glasses.'],
+        ['Clear opening hours', 'Summer and winter hours, special holiday openings and a live indication of whether the shop is open now.'],
+        ['Italian and English', 'The whole site is available in two languages.'],
+        ['Fast and respectful', 'Fast even on mobile and with no tracking cookies, with privacy and cookie pages.'],
+        ['Visible on Google', 'Structured data for local search and social previews.'],
+      ],
+    },
+  },
   'le-terrazze-sul-mondo': {
     descrizione: 'Logo, photography, drone video and a website for a B&B in a historic residence in Gravina in Puglia.',
     completa: {

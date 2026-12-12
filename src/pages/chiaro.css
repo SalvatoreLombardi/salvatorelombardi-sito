@@ -875,6 +875,18 @@
   pointer-events: none;
 }
 .h-lv-foto { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* Animazione incorporata: pagina a parte rimpicciolita, senza clic né rotella */
+.h-lv-anim { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.h-lv-anim iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  background: transparent;
+  transition: opacity 0.35s ease;
+}
 .h-lv-apri { position: absolute; inset: 0; z-index: 2; }
 .h-lv-info {
   grid-column: 9 / -1;

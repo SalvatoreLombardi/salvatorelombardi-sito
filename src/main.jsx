@@ -5,6 +5,7 @@ import App from './App.jsx'
 import '@fontsource-variable/inter'
 import './index.css'
 import { LinguaProvider } from './i18n/LinguaChiaro.jsx'
+import { salvaPosizione } from './lib/posizione.js'
 
 /* ============================================================================
    ROUTING
@@ -23,8 +24,9 @@ const Chiaro = lazy(() => import('./pages/Chiaro.jsx'))
 // così compare subito e non in ritardo. Solo se si apre la home.
 if (!/^#\/(admin|privacy)/.test(location.hash)) import('./ui/InterruttoreChiaro')
 
-// Il browser non deve rimettere la pagina dove era rimasta: ogni apertura parte dall'inizio
+// La posizione la gestiamo noi (src/lib/posizione.js): aprendo il sito si parte dall'inizio, aggiornando la pagina si resta dov'era
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+salvaPosizione()
 
 /** Quando si cambia pagina (per esempio dal lato chiaro al lato scuro) si riparte dall'inizio. */
 function InCimaAlCambioPagina() {
