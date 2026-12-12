@@ -120,8 +120,18 @@ function LineaTempo({ aperto, elenco, vociRef, attivaRef }) {
       frame = requestAnimationFrame(giro)
       disegna((ora - tInizio) / 1000)
     }
-    frame = requestAnimationFrame(giro)
+    // Si anima solo mentre il menu si vede: da chiuso il ciclo si ferma del tutto
+    const visibilita = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!frame) frame = requestAnimationFrame(giro)
+      } else {
+        cancelAnimationFrame(frame)
+        frame = 0
+      }
+    })
+    visibilita.observe(canvas)
     return () => {
+      visibilita.disconnect()
       cancelAnimationFrame(frame)
       osservatore.disconnect()
     }

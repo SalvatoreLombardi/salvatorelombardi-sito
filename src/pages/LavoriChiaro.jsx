@@ -143,6 +143,7 @@ function ConfrontoStili() {
 const INGRANDISCI_LOGO = { 'le-terrazze-sul-mondo': 1.22 }
 
 const LARGHEZZA_VIRTUALE = 1440
+const LARGHEZZA_VIRTUALE_PICCOLA = 1200 // nelle cornici strette (telefono): ancora da computer (sopra 1100 px) ma con meno pixel da disegnare
 const COLORI_FASCE = ['#a8dbd3', '#2f4a6b', '#f0e8bd', '#6fa3b5', '#4a7d92'] // le stesse fasce dell'animazione
 const LARGHEZZA_FASCIA = 54
 
@@ -159,7 +160,7 @@ function aspettaScena(iframe, fatto) {
   controlla()
 }
 
-/** Dove si trova un elemento rispetto allo schermo: `vicina` = entro 1500 px (si può già caricare), `dentro` = almeno metà visibile.
+/** Dove si trova un elemento rispetto allo schermo: `vicina` = entro 900 px (si può già caricare), `dentro` = almeno metà visibile.
     Misura la posizione a mano (non con IntersectionObserver): la cornice parte "tagliata" dall'effetto di comparsa e l'osservatore la darebbe per invisibile. */
 function useVista(ref) {
   const [stato, setStato] = useState({ vicina: false, dentro: false })
@@ -171,7 +172,7 @@ function useVista(ref) {
       if (!el) return
       const r = el.getBoundingClientRect()
       const vh = window.innerHeight
-      const vicina = r.bottom > -1500 && r.top < vh + 1500
+      const vicina = r.bottom > -900 && r.top < vh + 900
       const visibile = Math.min(r.bottom, vh) - Math.max(r.top, 0)
       const dentro = r.height > 0 && visibile / r.height >= 0.5
       setStato((v) => (v.vicina === vicina && v.dentro === dentro ? v : { vicina, dentro }))
@@ -196,6 +197,7 @@ function AnimazioneIncorporata({ lavoro }) {
   const ridotto = useReducedMotion()
   const { vicina, dentro } = useVista(ref)
   const [misura, setMisura] = useState({ l: 0, a: 0 })
+  const [indirizzo, setIndirizzo] = useState(null) // c'è solo quando l'animazione è montata
   const [pronta, setPronta] = useState(false)
   useEffect(() => {
     const el = ref.current
@@ -206,13 +208,30 @@ function AnimazioneIncorporata({ lavoro }) {
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const scala = misura.l / LARGHEZZA_VIRTUALE
+  // Nelle cornici strette (telefono) la pagina dell'animazione è un po' meno larga: meno pixel da disegnare
+  const larghezzaVirtuale = misura.l > 0 && misura.l < 600 ? LARGHEZZA_VIRTUALE_PICCOLA : LARGHEZZA_VIRTUALE
+  const scala = misura.l / larghezzaVirtuale
   const altezzaVirtuale = scala ? misura.a / scala : 0
   const w = LARGHEZZA_FASCIA * scala
   const tessera = `linear-gradient(90deg, ${COLORI_FASCE.map((c, i) => `${c} ${(i * w).toFixed(2)}px ${((i + 1) * w).toFixed(2)}px`).join(', ')})`
-  const anima = vicina && !ridotto && scala > 0
-  useEffect(() => { if (!anima) setPronta(false) }, [anima])
-  // via e pausa: all'iframe, che parte dalla prima scena e si ferma quando la scheda esce dallo schermo
+
+  // Si monta solo quando la scheda è vicina e lo scorrimento si è fermato un attimo (non mentre scorri col dito): caricarla
+  // a metà scorrimento fa scattare la pagina. Quando la scheda è lontana si smonta del tutto.
+  useEffect(() => {
+    if (ridotto || scala <= 0) return
+    if (!vicina) { setIndirizzo(null); return }
+    if (indirizzo) return
+    // Densità dei pixel dell'animazione: quanti ne servono davvero per la cornice (non di più), così sul telefono pesa poco
+    const d = Math.max(1, scala * (window.devicePixelRatio || 1)).toFixed(2)
+    const apri = () => setIndirizzo(`${lavoro.animazione}?attesa&d=${d}`)
+    let t = setTimeout(apri, 350)
+    const su = () => { clearTimeout(t); t = setTimeout(apri, 350) }
+    window.addEventListener('scroll', su, { passive: true })
+    return () => { clearTimeout(t); window.removeEventListener('scroll', su) }
+  }, [vicina, ridotto, scala, indirizzo, lavoro.animazione])
+  useEffect(() => { if (!indirizzo) setPronta(false) }, [indirizzo])
+
+  // via e pausa: l'animazione parte dalla prima scena quando la scheda è in vista e si ferma del tutto quando esce
   useEffect(() => {
     if (!pronta) return
     try { iframeRef.current?.contentWindow?.dispatchEvent(new Event(dentro ? 'avvia-giro' : 'pausa-giro')) } catch { /* pagina non raggiungibile */ }
@@ -225,15 +244,15 @@ function AnimazioneIncorporata({ lavoro }) {
       style={ridotto ? undefined : { backgroundImage: tessera, backgroundSize: `${5 * w}px 100%`, backgroundPosition: 'right top', backgroundRepeat: 'repeat-x' }}
     >
       {ridotto && lavoro.immagine && <img className="h-lv-foto" src={lavoro.immagine} alt={lavoro.titolo} loading="lazy" />}
-      {anima && (
+      {indirizzo && (
         <iframe
           ref={iframeRef}
-          src={`${lavoro.animazione}?attesa`}
+          src={indirizzo}
           title={lavoro.titolo}
           tabIndex={-1}
           aria-hidden="true"
           onLoad={(e) => aspettaScena(e.currentTarget, () => setPronta(true))}
-          style={{ width: LARGHEZZA_VIRTUALE, height: altezzaVirtuale, transform: `scale(${scala})`, opacity: pronta ? 1 : 0 }}
+          style={{ width: larghezzaVirtuale, height: altezzaVirtuale, transform: `scale(${scala})`, opacity: pronta ? 1 : 0 }}
         />
       )}
     </div>

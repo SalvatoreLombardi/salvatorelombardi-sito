@@ -210,9 +210,10 @@
 .h-onde i {
   display: block;
   width: 2px;
-  height: 4px;
+  height: 14px;
   background: currentColor;
-  transition: height 0.3s;
+  transform: scaleY(0.286); /* come 4px: si anima la scala (leggero), non l'altezza (che ricalcola tutta la pagina a ogni fotogramma) */
+  transition: transform 0.3s;
 }
 .h-suono-on .h-onde i {
   animation: h-onda 1s ease-in-out infinite;
@@ -221,8 +222,8 @@
 .h-suono-on .h-onde i:nth-child(3) { animation-delay: 0.3s; }
 .h-suono-on .h-onde i:nth-child(4) { animation-delay: 0.45s; }
 @keyframes h-onda {
-  0%, 100% { height: 3px; }
-  50% { height: 14px; }
+  0%, 100% { transform: scaleY(0.214); }
+  50% { transform: scaleY(1); }
 }
 @media (max-width: 760px) {
   /* Telefono: solo l'icona, in un cerchio piccolo accanto al bottone del menu; il testo resta per i lettori di schermo */

@@ -49,7 +49,7 @@ export default function InterruttoreChiaro({ giu, alternativa, colore = BEIGE, t
       setSenzaWebGL(true)
       return
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.matchMedia('(pointer: coarse)').matches ? 1.5 : 2)) // sul telefono basta meno: più leggero
     renderer.setClearColor(0x000000, 0)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.domElement.style.cssText = 'display:block;width:100%;height:100%'

@@ -113,7 +113,7 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
     } catch {
       return // niente WebGL: resta il resto della pagina
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.matchMedia('(pointer: coarse)').matches ? 1.5 : 2)) // sul telefono basta meno: più leggero
     renderer.setClearColor(0x000000, 0)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping

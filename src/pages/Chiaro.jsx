@@ -70,17 +70,19 @@ function Cursore() {
     let px = x
     let py = y
     let frame = 0
+    const giro = () => {
+      px += (x - px) * 0.18
+      py += (y - py) * 0.18
+      el.style.transform = `translate(${px}px, ${py}px)`
+      // il ciclo continua solo finché il cerchio non ha raggiunto il mouse: da fermo non lavora
+      frame = Math.abs(x - px) > 0.1 || Math.abs(y - py) > 0.1 ? requestAnimationFrame(giro) : 0
+    }
     const muovi = (e) => {
       x = e.clientX
       y = e.clientY
       el.classList.add('h-cursore-visibile')
       el.classList.toggle('h-cursore-su', !!e.target.closest?.('a, button, [data-cursore]'))
-    }
-    const giro = () => {
-      px += (x - px) * 0.18
-      py += (y - py) * 0.18
-      el.style.transform = `translate(${px}px, ${py}px)`
-      frame = requestAnimationFrame(giro)
+      if (!frame) frame = requestAnimationFrame(giro)
     }
     window.addEventListener('pointermove', muovi)
     giro()
@@ -207,22 +209,30 @@ function OndeMusica({ analisi }) {
     let livello = 0
     let picco = 0.05 // guadagno automatico: le onde si vedono bene anche con musica piano
     const dati = new Uint8Array(1024)
+    let w = 0 // misure in memoria: leggerle a ogni fotogramma costringe il browser a ricalcolare il layout
+    let h = 0
     const adatta = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = canvas.clientWidth * dpr
-      canvas.height = canvas.clientHeight * dpr
+      w = canvas.clientWidth
+      h = canvas.clientHeight
+      canvas.width = w * dpr
+      canvas.height = h * dpr
       c.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
     adatta()
     window.addEventListener('resize', adatta)
 
+    let pulito = true
     const disegna = () => {
       frame = requestAnimationFrame(disegna)
-      const w = canvas.clientWidth
-      const h = canvas.clientHeight
-      c.clearRect(0, 0, w, h)
       const an = analisi.current
-      if (!an) return
+      if (!an) {
+        // suono spento: si pulisce una volta sola e poi non si fa più niente
+        if (!pulito) { c.clearRect(0, 0, w, h); pulito = true }
+        return
+      }
+      pulito = false
+      c.clearRect(0, 0, w, h)
       an.getByteTimeDomainData(dati)
       let somma = 0
       let massimo = 0
@@ -390,8 +400,20 @@ function CerchioMatita({ className }) {
       frame = requestAnimationFrame(giro)
       disegna((ora - t0) / 1000)
     }
-    frame = requestAnimationFrame(giro)
-    return () => cancelAnimationFrame(frame)
+    // Si anima solo mentre si vede: fuori schermo (o nascosto) il ciclo si ferma del tutto
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!frame) frame = requestAnimationFrame(giro)
+      } else {
+        cancelAnimationFrame(frame)
+        frame = 0
+      }
+    }, { rootMargin: '100px' })
+    io.observe(canvas)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(frame)
+    }
   }, [])
   return <canvas ref={ref} className={className} aria-hidden="true" />
 }
@@ -561,8 +583,20 @@ function FiloMatita({ acceso, pronto }) {
       frame = requestAnimationFrame(giro)
       disegna((ora - t0) / 1000, false)
     }
-    frame = requestAnimationFrame(giro)
-    return () => cancelAnimationFrame(frame)
+    // Si anima solo mentre si vede: fuori schermo (o nascosto) il ciclo si ferma del tutto
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!frame) frame = requestAnimationFrame(giro)
+      } else {
+        cancelAnimationFrame(frame)
+        frame = 0
+      }
+    }, { rootMargin: '100px' })
+    io.observe(canvas)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(frame)
+    }
   }, [])
   return <canvas ref={ref} className="h-filo" aria-hidden="true" />
 }
