@@ -139,7 +139,7 @@ export const STEP = [
 
    Un campo 'scelta' può avere `multipla: true`: si possono spuntare più opzioni
    e il valore è un elenco. I valori delle opzioni sono unici in tutto il file:
-   servono alla pagina admin per tradurli in etichette leggibili.
+   servono a tradurli in etichette leggibili (per esempio nell'email di avviso).
    Le risposte che non hanno una colonna propria nel database (vedi COLONNE_RICHIESTE)
    finiscono nel campo `dettagli`.
    ========================================================================== */
@@ -539,14 +539,14 @@ export function passiPer(tipoProgetto) {
 
 const TUTTI_I_PASSI = [STEP_PROGETTO, DIMENSIONE_VETRINA, DIMENSIONE_ECOMMERCE, DIMENSIONE_APP, ...PASSI_VIDEO, ...PASSI_SOCIAL, ...STEP]
 
-/** Mappa `nome campo` -> titolo leggibile (per la pagina admin). */
+/** Mappa `nome campo` -> titolo leggibile (per l'email di avviso). */
 export const TITOLI_CAMPI = {
   ...Object.fromEntries(TUTTI_I_PASSI.flatMap((passo) => passo.campi).map((campo) => [campo.nome, campo.titolo ?? campo.nome])),
   lingua: 'Lingua della richiesta', // aggiunta dal lato chiaro: serve a sapere in che lingua rispondere
 }
 
 /* Mappa `valore` -> etichetta leggibile.
-   Serve alla pagina admin per mostrare "Sito vetrina" invece di "vetrina". */
+   Serve a mostrare "Sito vetrina" invece di "vetrina". */
 export const ETICHETTE = {
   ...Object.fromEntries(
     TUTTI_I_PASSI.flatMap((step) => step.campi)

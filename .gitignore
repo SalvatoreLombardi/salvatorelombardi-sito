@@ -23,3 +23,7 @@ PRODUCT.md
 
 # note di lavoro per Claude: non pubblicare
 CLAUDE.md
+
+# Servizio del sito (worker/)
+worker/.dev.vars
+worker/.wrangler

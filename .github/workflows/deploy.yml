@@ -26,9 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-          VITE_ASSISTENTE: '1' # accende la chat dell'assistente AI (la funzione `assistente` è attiva su Supabase)
+          VITE_API_URL: https://sito-api.torbardi.workers.dev # il servizio del sito su Cloudflare (cartella worker/)
+          VITE_ASSISTENTE: '1' # accende la chat dell'assistente AI
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

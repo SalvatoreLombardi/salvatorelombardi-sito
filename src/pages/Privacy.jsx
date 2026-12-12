@@ -12,7 +12,7 @@ import { EMAIL, TELEFONO_LEGGIBILE } from '../components/contatti/dati'
    Riferimento: documenti/competenze-privacy-gdpr.md
    ========================================================================== */
 
-const ULTIMO_AGGIORNAMENTO = '21 ottobre 2026'
+const ULTIMO_AGGIORNAMENTO = '12 dicembre 2026'
 
 function Sezione({ titolo, children }) {
   return (
@@ -124,11 +124,11 @@ export default function Privacy() {
           <p>Per far funzionare il sito mi appoggio a questi fornitori, che trattano i dati per mio conto:</p>
           <Elenco
             voci={[
-              'Supabase: archivio delle richieste di preventivo. Il database si trova nell\'Unione Europea (Irlanda, regione AWS eu-west-1). Supabase è una società con sede negli Stati Uniti e ha un accordo di trattamento dati con clausole contrattuali standard della Commissione europea.',
-              'Anthropic (Claude): genera le risposte dell\'assistente automatico, solo se usi la chat. Società con sede negli Stati Uniti. Secondo i termini commerciali di Anthropic, i contenuti inviati tramite API non vengono usati per addestrare i suoi modelli e possono essere conservati per un periodo limitato. Le domande passano da una funzione del mio account Supabase, che non le conserva.',
+              'Cloudflare: gestisce il nome di dominio ed esegue il piccolo servizio del sito che riceve le richieste del configuratore e le domande della chat e le inoltra (all\'email o al servizio di intelligenza artificiale) senza conservarle. Società con sede negli Stati Uniti, con una rete di server in molti paesi.',
+              'Resend: invia a me l\'email con la tua richiesta di preventivo. Società con sede negli Stati Uniti. Può conservare per un periodo limitato i registri e il contenuto dell\'invio, secondo i propri termini.',
+              'Anthropic (Claude): genera le risposte dell\'assistente automatico, solo se usi la chat. Società con sede negli Stati Uniti. Secondo i termini commerciali di Anthropic, i contenuti inviati tramite API non vengono usati per addestrare i suoi modelli e possono essere conservati per un periodo limitato. Le domande passano dal servizio del sito su Cloudflare, che non le conserva.',
               'Google (Gemini API): solo come riserva, se il servizio di Anthropic non risponde, genera lui la risposta dell\'assistente. Società con sede negli Stati Uniti. Secondo i termini d\'uso della Gemini API, per chi si trova nello Spazio economico europeo i contenuti inviati non vengono usati per migliorare i prodotti di Google.',
               'GitHub (GitHub Pages): ospita il sito. Società con sede negli Stati Uniti.',
-              'Cloudflare: gestisce il nome di dominio. Società con sede negli Stati Uniti.',
             ]}
           />
           <p>
@@ -138,10 +138,9 @@ export default function Privacy() {
 
         <Sezione titolo="4. Trasferimenti fuori dall'Unione Europea">
           <p>
-            I dati delle richieste restano nell'Unione Europea. I fornitori indicati sopra hanno sede negli
-            Stati Uniti, quindi alcuni dati tecnici (per esempio l'indirizzo IP nei registri di accesso) e,
-            se usi la chat, le domande che scrivi possono essere trattati anche lì, con le garanzie previste
-            dal GDPR: decisione di adeguatezza
+            I fornitori indicati sopra hanno sede negli Stati Uniti, quindi i dati che invii con il configuratore,
+            le domande che scrivi nella chat e alcuni dati tecnici (per esempio l'indirizzo IP nei registri di accesso)
+            possono essere trattati anche lì, con le garanzie previste dal GDPR: decisione di adeguatezza
             (EU-US Data Privacy Framework) o clausole contrattuali standard.
           </p>
         </Sezione>
@@ -149,7 +148,7 @@ export default function Privacy() {
         <Sezione titolo="5. Per quanto tempo conservo i dati">
           <Elenco
             voci={[
-              'Richieste di preventivo che non diventano un lavoro: 12 mesi dall\'invio, poi le cancello.',
+              'Richieste di preventivo (arrivano nella mia casella email, non c\'è un archivio sul sito) che non diventano un lavoro: 12 mesi dall\'invio, poi le cancello.',
               'Se nasce un lavoro insieme: per tutta la durata del rapporto e poi per i tempi che la legge impone per i documenti amministrativi e fiscali.',
               'Messaggi ricevuti per email o WhatsApp: fino a 12 mesi dall\'ultimo scambio, salvo che serva conservarli per un rapporto in corso.',
               'Conversazioni con l\'assistente automatico: non le conservo. Il fornitore del servizio di intelligenza artificiale può tenerle per un periodo limitato, secondo i suoi termini.',
@@ -195,7 +194,6 @@ export default function Privacy() {
           <Elenco
             voci={[
               'Memoria della sessione del browser (sessionStorage): un piccolo segno che ricorda di aver già mostrato l\'animazione d\'ingresso, così non la rivedi a ogni pagina. Si cancella quando chiudi la scheda e non contiene dati personali.',
-              'Area riservata: solo per il titolare, usa un accesso tecnico di Supabase per tenere attiva la sessione di login. Chi visita il sito non lo riceve.',
             ]}
           />
           <p className="text-white">Contenuti di terze parti (solo se decidi tu)</p>

@@ -1,0 +1,29 @@
+# Servizio del sito su Cloudflare Workers: riceve i preventivi del configuratore (e manda l'email) e risponde per l'assistente AI.
+# Non ha database e non va mai in pausa. I segreti NON stanno qui: si inseriscono con `wrangler secret put` (vedi worker/LEGGIMI.md).
+name = "sito-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Indirizzo pubblico gratuito di Cloudflare: https://sito-api.<tuo-nome>.workers.dev
+# Indirizzo attuale: https://sito-api.torbardi.workers.dev (il dominio salvatorelombardi.com sta in un altro account Cloudflare)
+workers_dev = true
+preview_urls = false # niente indirizzi di anteprima in più
+
+# Niente registri: il servizio non conserva nulla dei dati che riceve
+[observability]
+enabled = false
+
+# Limiti per visitatore (in un minuto), contro gli abusi
+[[ratelimits]]
+name = "LIMITE_MODULO"
+namespace_id = "1001"
+[ratelimits.simple]
+limit = 5
+period = 60
+
+[[ratelimits]]
+name = "LIMITE_CHAT"
+namespace_id = "1002"
+[ratelimits.simple]
+limit = 15
+period = 60

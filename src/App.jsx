@@ -7,7 +7,6 @@ import { Video } from './components/Video'
 import { ChiSono } from './components/ChiSono'
 import { Configuratore } from './components/Configuratore'
 import { Contatti } from './components/Contatti'
-import { AvvisoRichieste } from './ui/AvvisoRichieste'
 import { TornaSu } from './ui/TornaSu'
 import { Loader } from './ui/Loader'
 import { Navbar } from './ui/Navbar'
@@ -53,7 +52,6 @@ export default function App() {
       <Footer />
 
       {/* Pillola con le richieste da leggere: compare solo se hai fatto il login */}
-      <AvvisoRichieste />
       <TornaSu />
     </>
   )

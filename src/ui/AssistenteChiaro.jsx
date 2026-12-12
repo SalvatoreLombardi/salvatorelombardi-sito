@@ -12,7 +12,7 @@ import { GomitoloAssistente } from './GomitoloAssistente.jsx'
    un assistente sul sito di un cliente. Risponde in italiano o in inglese. Se il
    server non risponde (anche a gratis finito) lo dice e rimanda ai contatti: il
    sito non si rompe. La chiamata sta in `lib/assistente.js`, le regole
-   dell'assistente in `supabase/functions/assistente`.
+   dell'assistente in `worker/src/assistente.js`.
    ========================================================================== */
 const MAX_DOMANDE = 10 // per visita: poi si rimanda ai contatti
 const EASE = [0.16, 1, 0.3, 1]

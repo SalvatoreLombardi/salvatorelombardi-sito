@@ -1,7 +1,7 @@
 /* ============================================================================
    SCROLL VERSO UNA SEZIONE
    Non usiamo il salto nativo del browser (href="#servizi") perché l'indirizzo
-   del sito è già basato sul cancelletto per via di HashRouter (/#/, /#/admin):
+   del sito è già basato sul cancelletto per via di HashRouter (/#/, /#/privacy):
    un link "#servizi" sovrascriverebbe la rotta.
    Qui intercettiamo il clic e scrolliamo a mano, lasciando l'href al suo posto
    per accessibilità e per il tasto destro "apri in nuova scheda".

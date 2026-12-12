@@ -151,7 +151,7 @@ export const TESTI = {
       grazieTitolo: 'Richiesta ricevuta',
       grazieTesto: 'Ti mando il preventivo entro 24 ore all’indirizzo che hai indicato.',
       erroreInvio: 'Non sono riuscito a inviare la richiesta. Riprova fra poco.',
-      erroreNonCollegato: 'Invio non ancora collegato: mancano le credenziali Supabase in .env.local',
+      erroreNonCollegato: 'Invio non ancora collegato: manca VITE_API_URL in .env.local',
     },
 
     contatti: {
@@ -316,7 +316,7 @@ export const TESTI = {
       grazieTitolo: 'Request received',
       grazieTesto: 'I’ll send you the quote within 24 hours, to the email address you gave me.',
       erroreInvio: 'I couldn’t send your request. Please try again in a moment.',
-      erroreNonCollegato: 'Sending is not connected yet: the Supabase credentials are missing in .env.local',
+      erroreNonCollegato: 'Sending is not connected yet: VITE_API_URL is missing in .env.local',
     },
 
     contatti: {

@@ -4,7 +4,7 @@ import { Reveal } from '../ui/Reveal'
 import { Button } from '../ui/Button'
 import { STEP } from './configuratore/steps'
 import { CampoScelta, CampoTesto } from './configuratore/Campi'
-import { supabase, supabaseAttivo } from '../lib/supabase'
+import { apiAttiva, inviaPreventivo } from '../lib/api'
 import { useLingua } from '../i18n/LinguaChiaro.jsx'
 import { passoTradotto } from '../i18n/contenuti.js'
 
@@ -13,8 +13,8 @@ import { passoTradotto } from '../i18n/contenuti.js'
    Percorso a step (mini-quiz) invece di un unico form lungo: una domanda per
    schermata, barra di avanzamento in alto, navigazione avanti/indietro.
 
-   L'invio salva la richiesta su Supabase (tabella `richieste`), da dove la
-   pagina /admin la legge e la mostra come card.
+   L'invio manda la richiesta al servizio del sito (`worker/`), che ti scrive un'email.
+   Non c'è nessun database.
    ========================================================================== */
 
 const EASE = [0.16, 1, 0.3, 1]
@@ -77,15 +77,14 @@ export function Configuratore() {
 
     // Se le credenziali non sono ancora configurate lo diciamo chiaramente,
     // invece di far finta che la richiesta sia partita.
-    if (!supabaseAttivo) {
+    if (!apiAttiva) {
       setErrore(pv.erroreNonCollegato)
       return
     }
 
     setInvioInCorso(true)
 
-    // I nomi delle colonne seguono lo schema in supabase/schema.sql
-    const { error } = await supabase.from('richieste').insert({
+    const { errore: erroreServizio } = await inviaPreventivo({
       dettagli: { lingua }, // così so in che lingua rispondere
       tipo_progetto: dati.tipoProgetto,
       stile: dati.stile,
@@ -100,8 +99,8 @@ export function Configuratore() {
 
     setInvioInCorso(false)
 
-    if (error) {
-      console.error('Errore invio richiesta:', error)
+    if (erroreServizio) {
+      console.error('Errore invio richiesta:', erroreServizio)
       setErrore(pv.erroreInvio)
       return
     }

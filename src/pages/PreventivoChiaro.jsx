@@ -4,14 +4,14 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
 import { COLONNE_RICHIESTE, passiPer } from '../components/configuratore/steps.js'
-import { supabase, supabaseAttivo } from '../lib/supabase.js'
+import { apiAttiva, inviaPreventivo } from '../lib/api.js'
 
 /* ============================================================================
    PREVENTIVO — lato chiaro.
    Il configuratore del lato chiaro: dopo la prima domanda le altre cambiano in base
-   al tipo di progetto (sito, video, social). Salva nella tabella `richieste` di
-   Supabase: le risposte con una colonna propria vanno lì, le altre nel campo
-   `dettagli` (vedi supabase/aggiornamento-dettagli.sql, da eseguire una volta).
+   al tipo di progetto (sito, video, social). All'invio manda la richiesta al servizio
+   del sito (`worker/`), che ti scrive un'email: le risposte con un campo proprio vanno
+   lì, le altre nel campo `dettagli`. Non c'è nessun database.
    Le domande stanno in `components/configuratore/steps.js`.
    La logica è quella di `components/Configuratore.jsx`: se cambia un controllo
    o un campo da salvare, va aggiornato in entrambi.
@@ -138,7 +138,7 @@ export function PreventivoChiaro() {
       setInviato(true) // un bot: facciamo finta di niente e non salviamo
       return
     }
-    if (!supabaseAttivo) {
+    if (!apiAttiva) {
       setErrore(t.preventivo.erroreNonCollegato)
       return
     }
@@ -154,8 +154,7 @@ export function PreventivoChiaro() {
       }
     }
     dettagli.lingua = lingua // così so in che lingua rispondere
-    // I nomi delle colonne seguono lo schema in supabase/schema.sql
-    const { error } = await supabase.from('richieste').insert({
+    const { errore: erroreServizio } = await inviaPreventivo({
       dettagli,
       tipo_progetto: dati.tipoProgetto,
       stile: dati.stile,
@@ -168,8 +167,8 @@ export function PreventivoChiaro() {
       email: dati.email,
     })
     setInvioInCorso(false)
-    if (error) {
-      console.error('Errore invio richiesta:', error)
+    if (erroreServizio) {
+      console.error('Errore invio richiesta:', erroreServizio)
       setErrore(t.preventivo.erroreInvio)
       return
     }

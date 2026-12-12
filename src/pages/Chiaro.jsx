@@ -884,7 +884,7 @@ function PaginaChiaro() {
       <VideoSocialChiaro />
       <VideoChiaro />
       <PreventivoChiaro />
-      {/* Assistente AI: acceso solo dove VITE_ASSISTENTE è impostata (online, dopo aver attivato la funzione su Supabase) */}
+      {/* Assistente AI: acceso solo dove VITE_ASSISTENTE è impostata (online lo accende il deploy) */}
       {ASSISTENTE_ATTIVO && <AssistenteChiaro />}
       <ContattiChiaro />
       <TornaSuChiaro />
