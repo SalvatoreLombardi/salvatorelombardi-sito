@@ -97,6 +97,10 @@ export const TESTI = {
     lavori: {
       titolo1: 'Ogni lavoro',
       titolo2: 'ha una storia.',
+      gruppi: {
+        siti: { titolo: 'Siti web', testo: 'Progettati e sviluppati da zero, dal disegno al codice.' },
+        brand: { titolo: 'Brand e social', testo: 'Identità visiva, mascotte, pagine e contenuti per i canali social.' },
+      },
       leggiDiPiu: 'Leggi di più',
       visita: 'Visita il sito',
       chiudi: 'Chiudi',
@@ -109,6 +113,11 @@ export const TESTI = {
       },
     },
 
+    gestioneSocial: {
+      titolo1: 'Gestione',
+      titolo2: 'dei social.',
+      intro: 'Idee, riprese, montaggio e pubblicazione per i canali di negozi e aziende. Questi sono i video che curo per Ottica Máti.',
+    },
     video: {
       titolo1: 'Riprese aeree,',
       titolo2: 'dettagli, montaggio.',
@@ -253,6 +262,10 @@ export const TESTI = {
     lavori: {
       titolo1: 'Every project',
       titolo2: 'has a story.',
+      gruppi: {
+        siti: { titolo: 'Websites', testo: 'Designed and built from scratch, from the drawing board to the code.' },
+        brand: { titolo: 'Brand and social', testo: 'Visual identity, mascots, pages and content for social channels.' },
+      },
       leggiDiPiu: 'Read more',
       visita: 'Visit the website',
       chiudi: 'Close',
@@ -265,6 +278,11 @@ export const TESTI = {
       },
     },
 
+    gestioneSocial: {
+      titolo1: 'Social media',
+      titolo2: 'management.',
+      intro: 'Ideas, filming, editing and publishing for the channels of shops and businesses. These are the videos I make for Ottica Máti.',
+    },
     video: {
       titolo1: 'Aerial shots,',
       titolo2: 'details, editing.',

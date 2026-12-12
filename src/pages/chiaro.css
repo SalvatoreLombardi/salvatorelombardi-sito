@@ -822,6 +822,28 @@
   overflow-x: clip;
 }
 .h-lvs .h-sv-intesta { margin-bottom: 12vh; }
+/* Gruppi dei lavori (siti web / brand e social): una riga con l'etichetta e una frase che dice cosa si sta guardando */
+.h-lv-gruppo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 40px;
+  margin: 0 0 12vh;
+  padding-top: 20px;
+  border-top: 1px solid var(--inchiostro);
+}
+.h-lv-gruppo-titolo {
+  margin: 0;
+  font: 500 0.85rem/1 var(--f-testo);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.h-lv-gruppo-testo {
+  margin: 0;
+  max-width: 34rem;
+  font: 400 clamp(0.95rem, 1.2vw, 1.1rem) / 1.45 var(--f-testo);
+}
 .h-lv {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -1205,6 +1227,15 @@
 .h-vd-viste span { font: 400 0.72rem/1 var(--f-testo); opacity: 0.7; }
 
 /* Telefono e movimento ridotto: la striscia si scorre con il dito, la pagina non si blocca */
+/* Versione "al contrario": parte da destra (titolo a destra) e le carte scorrono verso sinistra */
+.h-vd-inverso .h-vd-scena { justify-content: flex-end; }
+.h-vd-inverso .h-vd-traccia { flex-direction: row-reverse; width: max-content; }
+.h-vd-inverso .h-vd-intro { padding-right: 0; padding-left: 2vw; align-items: flex-end; text-align: right; }
+.h-vd-inverso .h-vd-guida { flex-direction: row-reverse; }
+.h-vd-inverso .h-vd-freccia { transform: scaleX(-1); }
+.h-vd-inverso .h-vd-libera .h-vd-traccia, .h-vd-inverso.h-vd .h-vd-libera .h-vd-traccia { flex-direction: row; width: auto; }
+.h-vd-inverso .h-vd-libera { justify-content: flex-start; }
+.h-vd-intro-testo { margin: 0; max-width: 24rem; font: 400 clamp(1rem, 1.3vw, 1.2rem) / 1.5 var(--f-testo); }
 .h-vd-libera { position: relative; height: auto; overflow-x: auto; padding: 14vh 0 10vh; scroll-snap-type: x proximity; }
 .h-vd-libera .h-vd-carta { scroll-snap-align: start; }
 @media (max-width: 760px) {

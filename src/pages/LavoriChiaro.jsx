@@ -44,9 +44,14 @@ const SITO_SCURO = {
   },
 }
 
-// Ordine in pagina: prima l'ottica (il lavoro più particolare), poi il B&B, poi Identitario, poi il confronto dei due lati, poi il resto
-const ORDINE = ['ottica-mati', 'le-terrazze-sul-mondo', 'identitario', 'sito-scuro', 'baggo', 'identitario-instagram']
-const ELENCO = ORDINE.map((id) => (id === 'sito-scuro' ? SITO_SCURO : LAVORI.find((l) => l.id === id))).filter(Boolean)
+// Ordine in pagina, in due gruppi con la loro etichetta: prima i siti web (l'ottica, il lavoro più particolare, per prima),
+// poi brand e social. Ogni gruppo ricomincia da 01.
+const GRUPPI = [
+  { id: 'siti', ids: ['ottica-mati', 'le-terrazze-sul-mondo', 'identitario', 'sito-scuro'] },
+  { id: 'brand', ids: ['baggo', 'identitario-instagram'] },
+]
+const trova = (id) => (id === 'sito-scuro' ? SITO_SCURO : LAVORI.find((l) => l.id === id))
+const ELENCO = GRUPPI.flatMap((g) => g.ids.map(trova)).filter(Boolean)
 
 const etichetta = (cat, lingua = 'it') => {
   const lista = Array.isArray(cat) ? cat : [cat]
@@ -271,13 +276,13 @@ function Lavoro({ lavoro, indice, apri }) {
 
   return (
     <article ref={ref} className={`h-lv ${pari ? '' : 'h-lv-inverso'}`}>
-      <motion.h3
+      <motion.h4
         className="h-lv-titolo"
         // I titoli lunghi si rimpiccioliscono per restare dentro lo schermo
         style={{ '--fs': `min(8.6vw, ${(150 / lavoro.titolo.length).toFixed(2)}vw)`, ...(ridotto ? {} : { x: xTitolo }) }}
       >
         {lavoro.titolo}
-      </motion.h3>
+      </motion.h4>
 
       <motion.div
         ref={cornice}
@@ -419,11 +424,19 @@ export function LavoriChiaro() {
         </span>
       </h2>
 
-      <div className="h-lv-elenco">
-        {ELENCO.map((lavoro, i) => (
-          <Lavoro key={lavoro.id} lavoro={lavoroTradotto(lavoro, lingua)} indice={i} apri={(l) => setAperto(l.id)} />
-        ))}
-      </div>
+      {GRUPPI.map((g) => (
+        <div key={g.id} className="h-lv-blocco">
+          <div className="h-lv-gruppo">
+            <h3 className="h-lv-gruppo-titolo">{t.lavori.gruppi[g.id].titolo}</h3>
+            <p className="h-lv-gruppo-testo">{t.lavori.gruppi[g.id].testo}</p>
+          </div>
+          <div className="h-lv-elenco">
+            {g.ids.map(trova).filter(Boolean).map((lavoro, i) => (
+              <Lavoro key={lavoro.id} lavoro={lavoroTradotto(lavoro, lingua)} indice={i} apri={(l) => setAperto(l.id)} />
+            ))}
+          </div>
+        </div>
+      ))}
 
       <ModaleLavoro lavoro={apertoOriginale ? lavoroTradotto(apertoOriginale, lingua) : null} chiudi={chiudi} />
     </section>

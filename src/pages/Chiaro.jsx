@@ -6,7 +6,7 @@ import '@fontsource-variable/bodoni-moda/wght-italic.css'
 import './chiaro.css'
 import { ServiziChiaro } from './ServiziChiaro.jsx'
 import { LavoriChiaro } from './LavoriChiaro.jsx'
-import { VideoChiaro } from './VideoChiaro.jsx'
+import { VideoChiaro, VideoSocialChiaro } from './VideoChiaro.jsx'
 import { PreventivoChiaro } from './PreventivoChiaro.jsx'
 import { ContattiChiaro } from './ContattiChiaro.jsx'
 import { TornaSuChiaro } from '../ui/TornaSuChiaro.jsx'
@@ -881,6 +881,7 @@ function PaginaChiaro() {
 
       <ServiziChiaro />
       <LavoriChiaro />
+      <VideoSocialChiaro />
       <VideoChiaro />
       <PreventivoChiaro />
       {/* Assistente AI: acceso solo dove VITE_ASSISTENTE è impostata (online, dopo aver attivato la funzione su Supabase) */}

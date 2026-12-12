@@ -99,6 +99,7 @@ const LAVORI_EN = {
   },
   baggo: {
     descrizione: 'Mascot, social pages, posts and a landing page for the launch of Baggo.',
+    testoLink: 'See the page',
     completa: {
       intro: 'The launch of Baggo, from the mascot to the social channels: I created the brand’s image and the tools to get it known.',
       punti: [
@@ -147,6 +148,55 @@ export function lavoroTradotto(lavoro, lingua) {
 
 /** Video, trovati dal loro id. I video restano in italiano: cambiano titolo e testi che li presentano. */
 const VIDEO_EN = {
+  'social-1': {
+    titolo: 'A morning at Ottica Máti',
+    descrizione: 'Carol opens the shop, Maddy picks out frames, Marica deals with the paperwork.',
+    luogo: 'Ottica Máti, Gravina in Puglia (BA)',
+    testo: [
+      'A morning at Ottica Máti. Carol opens the shop, Maddy picks out frames, Marica deals with the paperwork.',
+      'We look forward to seeing you at Via De Gasperi 3, in Gravina in Puglia.',
+    ],
+  },
+  'social-2': {
+    titolo: 'Every eye is unique',
+    descrizione: 'In your eye there is a pattern that no one else in the world has: your iris, in ultra-high definition.',
+    luogo: 'Ottica Máti, Gravina in Puglia (BA)',
+    testo: [
+      'In your eye there is a pattern that no one else in the world has.',
+      'On Saturday 28 November at Ottica Máti, in Gravina in Puglia, we photograph it in ultra-high definition: in a few seconds you see your iris enlarged, with colours and streaks you cannot notice with the naked eye. Then you take it home, printed. In collaboration with Rodenstock.',
+      'Come with whoever you like: every iris makes a different photo.',
+    ],
+  },
+  'social-3': {
+    titolo: 'Iris Camera in the shop',
+    descrizione: 'On Saturday 28 November Rodenstock’s Iris Camera is here: we photograph your iris, right in the shop.',
+    luogo: 'Ottica Máti, Gravina in Puglia (BA)',
+    testo: [
+      'On Saturday 28 November Rodenstock’s Iris Camera is at Ottica Máti: we photograph your iris, right here in the shop.',
+      'Via De Gasperi 3, Gravina in Puglia.',
+    ],
+  },
+  'social-4': {
+    titolo: 'Our work',
+    descrizione: 'Care, precision and listening: our work begins long before you put on your glasses.',
+    luogo: 'Ottica Máti, Gravina in Puglia (BA)',
+    testo: [
+      'Care, precision and listening: our work begins long before you put on your glasses.',
+      'We select the frames, check every lens in the workshop and fit the glasses to your face, right up to delivery in their case.',
+      'Every choice comes from talking with you and from your visual needs.',
+      'We look forward to seeing you at Via Alcide De Gasperi 3, in Gravina in Puglia.',
+    ],
+  },
+  'social-5': {
+    titolo: 'Open for the Immaculate Conception',
+    descrizione: 'The tree is lit, the windows are ready and the new frames for Christmas gifts are in the shop.',
+    luogo: 'Ottica Máti, Gravina in Puglia (BA)',
+    testo: [
+      'Tomorrow, Tuesday 8 December, for the Immaculate Conception we are open.',
+      'The tree is lit, the windows are ready and in the shop you will find the new frames and sunglasses for Christmas gifts.',
+      'If you would like advice on what to give, the staff are waiting for you.',
+    ],
+  },
   'identitario-1': {
     titolo: 'Sacred and Profane',
     descrizione: 'A forbidden love, a tragedy and water that still responds to two words.',

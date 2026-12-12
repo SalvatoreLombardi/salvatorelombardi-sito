@@ -109,7 +109,7 @@ export const LAVORI = [
   {
     id: 'baggo',
     titolo: 'Baggo',
-    categoria: ['web', 'grafica'],
+    categoria: ['grafica', 'social'],
     anno: '2025',
     descrizione:
       'Mascotte, pagine social, post e pagina di presentazione per il lancio di Baggo.',
@@ -128,6 +128,7 @@ export const LAVORI = [
     },
     immagine: '/lavori/baggo.jpg',
     link: 'https://salvatore-lombardi-cyber.github.io/Baggo/',
+    testoLink: 'Vedi la pagina',
   },
   {
     id: 'identitario-instagram',

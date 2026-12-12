@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { spegniMusica } from '../lib/musica.js'
 import { NOTA_MUSICA, VIDEO } from '../components/portfolio/video.js'
+import { VIDEO_SOCIAL } from '../components/portfolio/videoSocial.js'
 import { useLingua } from '../i18n/LinguaChiaro.jsx'
 import { NOTA_MUSICA_EN, videoTradotto } from '../i18n/contenuti.js'
 import { ModaleLavoro } from './LavoriChiaro.jsx'
@@ -172,7 +173,8 @@ function Carta({ video, apri }) {
   )
 }
 
-export function VideoChiaro() {
+/** Una striscia di video che scorre di lato. `inverso`: parte da destra e scorre nell'altro verso. `nota`: riga finale di "Leggi di più" (facoltativa). */
+function SezioneVideo({ lista, ancora, titolo1, titolo2, intro, nota, inverso = false }) {
   const { t, lingua } = useLingua()
   const sezione = useRef(null)
   const traccia = useRef(null)
@@ -182,7 +184,7 @@ export function VideoChiaro() {
   const [dist, setDist] = useState(0) // quanto deve scorrere la striscia di lato
   const [aperto, setAperto] = useState(null)
   const { scrollYProgress } = useScroll({ target: sezione, offset: ['start start', 'end end'] })
-  const x = useTransform(scrollYProgress, (v) => -v * dist)
+  const x = useTransform(scrollYProgress, (v) => (inverso ? v * dist : -v * dist))
   // La striscia si muove di lato scorrendo la pagina, anche da telefono; solo con "riduci movimento" si scorre col dito
   const orizzontale = !ridotto
 
@@ -201,12 +203,12 @@ export function VideoChiaro() {
     }
   }, [])
 
-  const apertoOriginale = VIDEO.find((v) => v.id === aperto)
+  const apertoOriginale = lista.find((v) => v.id === aperto)
   const apertoTradotto = apertoOriginale && videoTradotto(apertoOriginale, lingua)
   const datiModale = apertoTradotto && {
     titolo: apertoTradotto.titolo,
     categoria: 'video',
-    completa: { paragrafi: apertoTradotto.testo, nota: lingua === 'en' ? NOTA_MUSICA_EN : NOTA_MUSICA },
+    completa: { paragrafi: apertoTradotto.testo, nota },
     link: `https://www.instagram.com/p/${apertoTradotto.instagram}/`,
     testoLink: t.video.vaiSuInstagram,
   }
@@ -214,31 +216,32 @@ export function VideoChiaro() {
   return (
     <section
       ref={sezione}
-      className="h-vd"
-      id="video"
-      aria-labelledby="h-vd-titolo"
+      className={`h-vd${inverso ? ' h-vd-inverso' : ''}`}
+      id={ancora}
+      aria-labelledby={`${ancora}-titolo`}
       // L'altezza dà lo spazio di scroll che serve a far passare tutta la striscia
       style={orizzontale ? { height: `calc(100svh + ${dist}px)` } : undefined}
     >
       <div className={orizzontale ? 'h-vd-scena' : 'h-vd-scena h-vd-libera'}>
         <motion.div ref={traccia} className="h-vd-traccia" style={orizzontale ? { x } : undefined}>
           <div className="h-vd-intro">
-            <h2 id="h-vd-titolo" ref={intesta} className="h-sv-intesta h-vd-intesta">
+            <h2 id={`${ancora}-titolo`} ref={intesta} className="h-sv-intesta h-vd-intesta">
               <span className={`h-sv-riga h-sv-svuota ${dentro ? 'h-sv-scambiato' : ''}`}>
-                <span className="h-sv-contorno">{t.video.titolo1}</span>
-                <span className="h-sv-riempimento">{t.video.titolo1}</span>
+                <span className="h-sv-contorno">{titolo1}</span>
+                <span className="h-sv-riempimento">{titolo1}</span>
               </span>
               <span className={`h-sv-riga h-sv-riempi ${dentro ? 'h-sv-scambiato' : ''}`}>
-                <span className="h-sv-contorno">{t.video.titolo2}</span>
-                <span className="h-sv-riempimento">{t.video.titolo2}</span>
+                <span className="h-sv-contorno">{titolo2}</span>
+                <span className="h-sv-riempimento">{titolo2}</span>
               </span>
             </h2>
+            {intro && <p className="h-vd-intro-testo">{intro}</p>}
             <p className="h-vd-guida" aria-hidden="true">
               <span>{orizzontale ? t.video.continuaScendere : t.video.scorriLato}</span>
               <FrecciaMatita lunghezza={150} altezza={40} className="h-vd-freccia" />
             </p>
           </div>
-          {VIDEO.map((video) => (
+          {lista.map((video) => (
             <Carta key={video.id} video={videoTradotto(video, lingua)} apri={(v) => setAperto(v.id)} />
           ))}
         </motion.div>
@@ -246,4 +249,24 @@ export function VideoChiaro() {
       <ModaleLavoro lavoro={datiModale || null} chiudi={() => setAperto(null)} />
     </section>
   )
+}
+
+/** I video di Identitario: riprese aeree, dettagli, montaggio. */
+export function VideoChiaro() {
+  const { t, lingua } = useLingua()
+  return (
+    <SezioneVideo
+      lista={VIDEO}
+      ancora="video"
+      titolo1={t.video.titolo1}
+      titolo2={t.video.titolo2}
+      nota={lingua === 'en' ? NOTA_MUSICA_EN : NOTA_MUSICA}
+    />
+  )
+}
+
+/** I video che curo per i canali di un cliente (Ottica Máti): stessa striscia, ma al contrario. */
+export function VideoSocialChiaro() {
+  const { t } = useLingua()
+  return <SezioneVideo lista={VIDEO_SOCIAL} ancora="gestione-social" titolo1={t.gestioneSocial.titolo1} titolo2={t.gestioneSocial.titolo2} intro={t.gestioneSocial.intro} inverso />
 }
