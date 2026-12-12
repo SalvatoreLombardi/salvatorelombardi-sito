@@ -688,7 +688,10 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.9;
+  pointer-events: auto; /* anche il testo accende l'interruttore, come il bottone */
+  cursor: pointer;
 }
+.h-clicca span::after { content: ''; position: absolute; inset: -12px -10px; } /* zona di clic un po' più larga, senza spostare il testo */
 @keyframes h-clicca-testo { to { opacity: 0.9; } }
 
 @media (prefers-reduced-motion: reduce) {

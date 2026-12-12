@@ -642,7 +642,7 @@ function Ingresso({ fase, suClic }) {
           </button>
           <FiloMatita acceso={acceso} pronto={pronto} />
           <div className="h-clicca" aria-hidden="true">
-            <span>{t.ingresso.cliccaQui}</span>
+            <span onClick={acceso ? undefined : suClic}>{t.ingresso.cliccaQui}</span>
           </div>
         </div>
         <p className={`h-ing-riga h-ing-riempi ${scambio ? 'h-ing-scambiato' : ''}`} aria-hidden="true">

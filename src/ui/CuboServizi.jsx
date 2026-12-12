@@ -242,7 +242,7 @@ export default function CuboServizi({ variante = 'servizi', onClick }) {
       gruppo.add(piano)
     })
 
-    // --- Sopra e sotto: l'uccello (servizi) oppure la freccia (torna su) ---
+    // --- Sopra e sotto: la freccia (solo nel pulsante "torna su"); nel cubo dei servizi restano vuoti ---
     let texUccello
     const piani = (tex) => {
       for (const segno of [1, -1]) {
@@ -264,13 +264,6 @@ export default function CuboServizi({ variante = 'servizi', onClick }) {
     if (soloFrecce) {
       texUccello = texturaFreccia()
       piani(texUccello)
-    } else {
-      new THREE.TextureLoader().load('/logo-uccello-piatto.png', (tex) => {
-        tex.colorSpace = THREE.SRGBColorSpace
-        tex.anisotropy = 8
-        texUccello = tex
-        piani(tex)
-      })
     }
 
     // --- Interazione ---
