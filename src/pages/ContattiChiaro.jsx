@@ -1,9 +1,9 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
 import { useInView } from 'motion/react'
 import { vaiAllaSezione } from '../lib/scroll.js'
 import { useLingua } from '../i18n/LinguaChiaro.jsx'
 import { EMAIL, IconaSocial, SOCIAL, TELEFONO_INTL, TELEFONO_LEGGIBILE } from '../components/contatti/dati.jsx'
+import { LinkPrivacy } from '../ui/LinkPrivacy.jsx'
 
 /* ============================================================================
    CONTATTI — lato chiaro.
@@ -79,7 +79,7 @@ export function ContattiChiaro() {
       <footer className="h-ct-fine">
         <p>© {anno} Salvatore Lombardi</p>
         <p>
-          <Link to="/privacy">{c.privacy}</Link>
+          <LinkPrivacy>{c.privacy}</LinkPrivacy>
           <span>{c.luogo}</span>
         </p>
       </footer>

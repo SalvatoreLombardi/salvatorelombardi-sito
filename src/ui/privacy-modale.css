@@ -1,0 +1,89 @@
+/* Finestra Privacy e cookie: stessa pietra e stesso inchiostro del sito chiaro, uguale in entrambi i lati */
+.pv-mod {
+  --pietra: #e6e4dd;
+  --inchiostro: #0b0c0e;
+  --f-titoli: 'Bodoni Moda Variable', 'Bodoni Moda', Georgia, serif;
+  --f-testo: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 40px);
+  color: var(--inchiostro);
+  font-family: var(--f-testo);
+  -webkit-font-smoothing: antialiased;
+}
+.pv-mod *,
+.pv-mod *::before,
+.pv-mod *::after { box-sizing: border-box; }
+.pv-fondo { position: absolute; inset: 0; background: rgba(11, 12, 14, 0.62); }
+.pv-pannello {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(24px, 4vw, 52px);
+  background: var(--pietra);
+  border: 1px solid var(--inchiostro);
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--inchiostro) transparent;
+}
+.pv-chiudi {
+  position: absolute;
+  top: clamp(16px, 2.4vw, 30px);
+  right: clamp(16px, 2.4vw, 30px);
+  padding: 2px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--inchiostro);
+  color: var(--inchiostro);
+  font: 500 0.72rem/1 var(--f-testo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.pv-meta { margin: 0; font: 500 0.78rem/1.3 var(--f-testo); letter-spacing: 0.1em; text-transform: uppercase; }
+.pv-titolo {
+  margin: 14px 0 0;
+  padding-right: 70px;
+  font-family: var(--f-titoli);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5.4vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.pv-intro { margin: 22px 0 0; font: 400 1.05rem/1.55 var(--f-testo); }
+.pv-sezione { margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(11, 12, 14, 0.28); }
+.pv-sezione h3 { margin: 0; font: italic 500 1.35rem/1.25 var(--f-titoli); }
+.pv-sezione > div > * + * { margin-top: 14px; }
+.pv-sezione > div { margin-top: 12px; font: 400 0.95rem/1.55 var(--f-testo); }
+.pv-sezione p { margin-bottom: 0; }
+.pv-sub { font-weight: 600; }
+.pv-sezione ul { margin: 0; padding-left: 20px; list-style: disc; }
+.pv-sezione li { margin-top: 8px; }
+.pv-sezione li::marker { color: var(--inchiostro); }
+.pv-sezione a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.pv-mod :focus-visible { outline: 2px solid var(--inchiostro); outline-offset: 4px; }
+
+/* Nel sito scuro la finestra è scura: stessi colori e carattere di quel sito */
+.pv-scuro {
+  --pietra: #08080a;
+  --inchiostro: rgba(255, 255, 255, 0.92);
+  --f-titoli: 'Inter Variable', 'Inter', system-ui, sans-serif;
+}
+.pv-scuro .pv-pannello { border-color: rgba(255, 255, 255, 0.14); border-radius: 18px; scrollbar-color: rgba(255, 255, 255, 0.3) transparent; }
+.pv-scuro .pv-fondo { background: rgba(0, 0, 0, 0.7); }
+.pv-scuro .pv-titolo { font-weight: 600; text-transform: none; letter-spacing: -0.03em; line-height: 1.05; }
+.pv-scuro .pv-sezione { border-top-color: rgba(255, 255, 255, 0.12); }
+.pv-scuro .pv-sezione h3 { font-style: normal; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; }
+.pv-scuro .pv-sezione > div,
+.pv-scuro .pv-intro { color: rgba(255, 255, 255, 0.7); }
+.pv-scuro .pv-sezione strong,
+.pv-scuro .pv-sub { color: #fff; }
+.pv-scuro .pv-sezione li::marker { color: #2dd4bf; }
+.pv-scuro .pv-chiudi { border-bottom-color: #2dd4bf; color: #2dd4bf; }
+.pv-scuro :focus-visible { outline-color: #2dd4bf; }

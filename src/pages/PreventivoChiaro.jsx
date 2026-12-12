@@ -1,10 +1,10 @@
 import { useLingua } from '../i18n/LinguaChiaro.jsx'
 import { passoTradotto } from '../i18n/contenuti.js'
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
 import { COLONNE_RICHIESTE, passiPer } from '../components/configuratore/steps.js'
 import { apiAttiva, inviaPreventivo } from '../lib/api.js'
+import { LinkPrivacy } from '../ui/LinkPrivacy.jsx'
 
 /* ============================================================================
    PREVENTIVO — lato chiaro.
@@ -257,9 +257,7 @@ export function PreventivoChiaro() {
                 <span className="h-pv-casella" aria-hidden="true" />
                 <span>
                   {t.preventivo.privacyA}
-                  <Link to="/privacy" target="_blank" rel="noreferrer">
-                    {t.preventivo.privacyLink}
-                  </Link>
+                  <LinkPrivacy>{t.preventivo.privacyLink}</LinkPrivacy>
                   {t.preventivo.privacyB}
                 </span>
               </label>

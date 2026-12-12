@@ -5,6 +5,7 @@ import { animate, motion, useInView, useReducedMotion } from 'motion/react'
 import { Reveal } from '../ui/Reveal'
 import { NOTA_MUSICA, VIDEO } from './portfolio/video'
 import { ModaleLavoro } from './portfolio/ModaleLavoro'
+import { LinkPrivacy } from '../ui/LinkPrivacy.jsx'
 
 /* ============================================================================
    SEZIONE VIDEO
@@ -85,9 +86,9 @@ function PlayerInstagram({ video }) {
           <p className="relative text-[0.9375rem] font-medium text-white/90">{video.titolo}</p>
           <p className="relative text-[0.8125rem] leading-relaxed text-white/60 text-pretty">
             {t.video.ospitato}{' '}
-            <a href="#/privacy" className="underline underline-offset-2 hover:text-white">
+            <LinkPrivacy className="underline underline-offset-2 hover:text-white">
               {t.video.dettagli}
-            </a>
+            </LinkPrivacy>
           </p>
           <button
             type="button"

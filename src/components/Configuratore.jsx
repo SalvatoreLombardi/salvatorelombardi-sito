@@ -7,6 +7,7 @@ import { CampoScelta, CampoTesto } from './configuratore/Campi'
 import { apiAttiva, inviaPreventivo } from '../lib/api'
 import { useLingua } from '../i18n/LinguaChiaro.jsx'
 import { passoTradotto } from '../i18n/contenuti.js'
+import { LinkPrivacy } from '../ui/LinkPrivacy.jsx'
 
 /* ============================================================================
    CONFIGURATORE PREVENTIVO
@@ -228,14 +229,9 @@ export function Configuratore() {
                       />
                       <span>
                         {pv.privacyA}
-                        <a
-                          href="#/privacy"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-white/85 underline underline-offset-2 hover:text-white"
-                        >
+                        <LinkPrivacy className="text-white/85 underline underline-offset-2 hover:text-white">
                           {pv.privacyLink}
-                        </a>
+                        </LinkPrivacy>
                         {pv.privacyB}
                       </span>
                     </label>

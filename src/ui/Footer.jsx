@@ -1,6 +1,7 @@
 import { EMAIL, IconaSocial, SOCIAL, TELEFONO_INTL, TELEFONO_LEGGIBILE } from '../components/contatti/dati'
 import { vaiAllaSezione } from '../lib/scroll'
 import { useLingua } from '../i18n/LinguaChiaro.jsx'
+import { LinkPrivacy } from './LinkPrivacy.jsx'
 
 /* ============================================================================
    FOOTER
@@ -113,9 +114,9 @@ export function Footer() {
           </p>
           {/* TODO: quando apri la partita IVA, aggiungila qui accanto */}
           <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.8125rem] text-ink-600">
-            <a href="#/privacy" className="transition-colors duration-300 hover:text-white">
+            <LinkPrivacy className="transition-colors duration-300 hover:text-white">
               {t.contatti.privacy}
-            </a>
+            </LinkPrivacy>
             <span>{t.contatti.luogo}</span>
           </p>
         </div>

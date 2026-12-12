@@ -1,7 +1,6 @@
 import { FrecciaMatita } from '../ui/FrecciaMatita.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
 import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { spegniMusica } from '../lib/musica.js'
 import { NOTA_MUSICA, VIDEO } from '../components/portfolio/video.js'
@@ -9,6 +8,7 @@ import { VIDEO_SOCIAL } from '../components/portfolio/videoSocial.js'
 import { useLingua } from '../i18n/LinguaChiaro.jsx'
 import { NOTA_MUSICA_EN, videoTradotto } from '../i18n/contenuti.js'
 import { ModaleLavoro } from './LavoriChiaro.jsx'
+import { LinkPrivacy } from '../ui/LinkPrivacy.jsx'
 
 /* ============================================================================
    VIDEO — lato chiaro.
@@ -133,7 +133,7 @@ function Riquadro({ video }) {
           <div className="h-vd-velo" />
           <div className="h-vd-cop">
             <p className="h-vd-privacy">
-              {t.video.ospitato} <Link to="/privacy">{t.video.dettagli}</Link>
+              {t.video.ospitato} <LinkPrivacy>{t.video.dettagli}</LinkPrivacy>
             </p>
             <button type="button" className="h-vd-carica" onClick={() => {
                 spegniMusica() // il video ha il suo audio: la musica del sito si ferma

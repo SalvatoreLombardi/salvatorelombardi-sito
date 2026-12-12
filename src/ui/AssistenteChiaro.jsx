@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
 import { useLingua } from '../i18n/LinguaChiaro.jsx'
 import { chiediAssistente } from '../lib/assistente.js'
 import { GomitoloAssistente } from './GomitoloAssistente.jsx'
+import { LinkPrivacy } from './LinkPrivacy.jsx'
 
 /* ============================================================================
    ASSISTENTE AI — lato chiaro.
@@ -182,7 +182,7 @@ export function AssistenteChiaro() {
             </button>
           </form>
           <p className="h-ai-nota">
-            {a.avviso} <Link to="/privacy">{a.privacy}</Link>
+            {a.avviso} <LinkPrivacy>{a.privacy}</LinkPrivacy>
           </p>
         </div>
       </motion.div>

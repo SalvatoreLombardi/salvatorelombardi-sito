@@ -53,7 +53,6 @@ export const LAVORI = [
       ],
     },
     immagine: '/lavori/ottica-mati.jpg',
-    animazione: '/lavori/ottica-mati-animazioni/index.html',
     link: 'https://otticamati.it',
   },
   {

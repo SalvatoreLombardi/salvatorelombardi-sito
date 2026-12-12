@@ -142,126 +142,8 @@ function ConfrontoStili() {
 // Alcuni loghi sono quadrati con molto bianco intorno: si ingrandiscono per riempire meglio la cornice
 const INGRANDISCI_LOGO = { 'le-terrazze-sul-mondo': 1.22 }
 
-const LARGHEZZA_VIRTUALE = 1440
-const LARGHEZZA_VIRTUALE_PICCOLA = 1200 // nelle cornici strette (telefono): ancora da computer (sopra 1100 px) ma con meno pixel da disegnare
-const COLORI_FASCE = ['#a8dbd3', '#2f4a6b', '#f0e8bd', '#6fa3b5', '#4a7d92'] // le stesse fasce dell'animazione
-const LARGHEZZA_FASCIA = 54
-
-/** Aspetta che la scena 3D dell'animazione abbia fatto il primo disegno (la pagina dell'animazione lo segna con
-    `__scenaPronta`), poi dà un attimo di respiro e chiama `fatto`. Dopo 8 secondi parte comunque. */
-function aspettaScena(iframe, fatto) {
-  const inizio = Date.now()
-  const controlla = () => {
-    let pronta = false
-    try { pronta = !!iframe.contentWindow?.__scenaPronta } catch { pronta = true }
-    if (pronta || Date.now() - inizio > 8000) setTimeout(fatto, 100)
-    else setTimeout(controlla, 100)
-  }
-  controlla()
-}
-
-/** Dove si trova un elemento rispetto allo schermo: `vicina` = entro 900 px (si può già caricare), `dentro` = almeno metà visibile.
-    Misura la posizione a mano (non con IntersectionObserver): la cornice parte "tagliata" dall'effetto di comparsa e l'osservatore la darebbe per invisibile. */
-function useVista(ref) {
-  const [stato, setStato] = useState({ vicina: false, dentro: false })
-  useEffect(() => {
-    let raf = 0
-    const misura = () => {
-      raf = 0
-      const el = ref.current
-      if (!el) return
-      const r = el.getBoundingClientRect()
-      const vh = window.innerHeight
-      const vicina = r.bottom > -900 && r.top < vh + 900
-      const visibile = Math.min(r.bottom, vh) - Math.max(r.top, 0)
-      const dentro = r.height > 0 && visibile / r.height >= 0.5
-      setStato((v) => (v.vicina === vicina && v.dentro === dentro ? v : { vicina, dentro }))
-    }
-    const su = () => { if (!raf) raf = requestAnimationFrame(misura) }
-    misura()
-    window.addEventListener('scroll', su, { passive: true })
-    window.addEventListener('resize', su)
-    return () => { window.removeEventListener('scroll', su); window.removeEventListener('resize', su); cancelAnimationFrame(raf) }
-  }, [ref])
-  return stato
-}
-
-/** Animazione in diretta del sito di un cliente, dentro la cornice. Gira in una pagina a parte (iframe) alla
-    larghezza di un computer e viene rimpicciolita per stare nella cornice: così il disegno resta quello da desktop
-    anche su telefono. L'iframe non riceve clic né rotella: lo scorrimento della pagina non si blocca.
-    Si carica prima che la scheda arrivi in vista e resta ferma sulla prima scena (fasce e occhiali al centro);
-    parte quando la scheda è davvero visibile e si mette in pausa quando esce. */
-function AnimazioneIncorporata({ lavoro }) {
-  const ref = useRef(null)
-  const iframeRef = useRef(null)
-  const ridotto = useReducedMotion()
-  const { vicina, dentro } = useVista(ref)
-  const [misura, setMisura] = useState({ l: 0, a: 0 })
-  const [indirizzo, setIndirizzo] = useState(null) // c'è solo quando l'animazione è montata
-  const [pronta, setPronta] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const aggiorna = () => setMisura({ l: el.clientWidth, a: el.clientHeight })
-    aggiorna()
-    const ro = new ResizeObserver(aggiorna)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-  // Nelle cornici strette (telefono) la pagina dell'animazione è un po' meno larga: meno pixel da disegnare
-  const larghezzaVirtuale = misura.l > 0 && misura.l < 600 ? LARGHEZZA_VIRTUALE_PICCOLA : LARGHEZZA_VIRTUALE
-  const scala = misura.l / larghezzaVirtuale
-  const altezzaVirtuale = scala ? misura.a / scala : 0
-  const w = LARGHEZZA_FASCIA * scala
-  const tessera = `linear-gradient(90deg, ${COLORI_FASCE.map((c, i) => `${c} ${(i * w).toFixed(2)}px ${((i + 1) * w).toFixed(2)}px`).join(', ')})`
-
-  // Si monta solo quando la scheda è vicina e lo scorrimento si è fermato un attimo (non mentre scorri col dito): caricarla
-  // a metà scorrimento fa scattare la pagina. Quando la scheda è lontana si smonta del tutto.
-  useEffect(() => {
-    if (ridotto || scala <= 0) return
-    if (!vicina) { setIndirizzo(null); return }
-    if (indirizzo) return
-    // Densità dei pixel dell'animazione: quanti ne servono davvero per la cornice (non di più), così sul telefono pesa poco
-    const d = Math.max(1, scala * (window.devicePixelRatio || 1)).toFixed(2)
-    const apri = () => setIndirizzo(`${lavoro.animazione}?attesa&d=${d}`)
-    let t = setTimeout(apri, 350)
-    const su = () => { clearTimeout(t); t = setTimeout(apri, 350) }
-    window.addEventListener('scroll', su, { passive: true })
-    return () => { clearTimeout(t); window.removeEventListener('scroll', su) }
-  }, [vicina, ridotto, scala, indirizzo, lavoro.animazione])
-  useEffect(() => { if (!indirizzo) setPronta(false) }, [indirizzo])
-
-  // via e pausa: l'animazione parte dalla prima scena quando la scheda è in vista e si ferma del tutto quando esce
-  useEffect(() => {
-    if (!pronta) return
-    try { iframeRef.current?.contentWindow?.dispatchEvent(new Event(dentro ? 'avvia-giro' : 'pausa-giro')) } catch { /* pagina non raggiungibile */ }
-  }, [dentro, pronta])
-  return (
-    <div
-      ref={ref}
-      className="h-lv-anim"
-      // Finché l'animazione non è pronta si vedono le fasce, ferme e allineate al bordo destro come quelle dell'animazione
-      style={ridotto ? undefined : { backgroundImage: tessera, backgroundSize: `${5 * w}px 100%`, backgroundPosition: 'right top', backgroundRepeat: 'repeat-x' }}
-    >
-      {ridotto && lavoro.immagine && <img className="h-lv-foto" src={lavoro.immagine} alt={lavoro.titolo} loading="lazy" />}
-      {indirizzo && (
-        <iframe
-          ref={iframeRef}
-          src={indirizzo}
-          title={lavoro.titolo}
-          tabIndex={-1}
-          aria-hidden="true"
-          onLoad={(e) => aspettaScena(e.currentTarget, () => setPronta(true))}
-          style={{ width: larghezzaVirtuale, height: altezzaVirtuale, transform: `scale(${scala})`, opacity: pronta ? 1 : 0 }}
-        />
-      )}
-    </div>
-  )
-}
-
 /** Anteprima: logo su colore di sfondo, come nelle card del sito scuro. */
 function Anteprima({ lavoro }) {
-  if (lavoro.animazione) return <AnimazioneIncorporata lavoro={lavoro} />
   if (lavoro.confronto) return <ConfrontoStili />
 
   if (lavoro.effetto === 'bolle') return <LogoConBolle lavoro={lavoro} />
@@ -312,7 +194,7 @@ function Lavoro({ lavoro, indice, apri }) {
         transition={{ duration: 1.3, ease: EASE }}
       >
         <motion.div className="h-lv-interno" // con la mascotte l'anteprima resta ferma, altrimenti lo scorrimento le taglia piedi e braccia
-          style={ridotto || lavoro.mascotte || lavoro.confronto || lavoro.animazione ? undefined : { y: yAnteprima, scale: 1.12 }}>
+          style={ridotto || lavoro.mascotte || lavoro.confronto ? undefined : { y: yAnteprima, scale: 1.12 }}>
           <Anteprima lavoro={lavoro} />
         </motion.div>
         {lavoro.link && (
