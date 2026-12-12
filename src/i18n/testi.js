@@ -87,6 +87,7 @@ export const TESTI = {
       ],
     },
     tornaSu: 'Torna in cima',
+    whatsapp: { etichetta: 'Scrivimi su WhatsApp', messaggio: 'Ciao Salvatore, ti scrivo dal tuo sito.' },
 
     servizi: {
       titolo1: 'Dal sito al video,',
@@ -252,6 +253,7 @@ export const TESTI = {
       ],
     },
     tornaSu: 'Back to top',
+    whatsapp: { etichetta: 'Message me on WhatsApp', messaggio: 'Hi Salvatore, I am writing from your website.' },
 
     servizi: {
       titolo1: 'From site to video,',

@@ -9,7 +9,7 @@ import { LavoriChiaro } from './LavoriChiaro.jsx'
 import { VideoChiaro, VideoSocialChiaro } from './VideoChiaro.jsx'
 import { PreventivoChiaro } from './PreventivoChiaro.jsx'
 import { ContattiChiaro } from './ContattiChiaro.jsx'
-import { TornaSuChiaro } from '../ui/TornaSuChiaro.jsx'
+import { WhatsAppChiaro } from '../ui/WhatsAppChiaro.jsx'
 import { AssistenteChiaro } from '../ui/AssistenteChiaro.jsx'
 import { ASSISTENTE_ATTIVO } from '../lib/assistente.js'
 import { MenuChiaro } from './MenuChiaro.jsx'
@@ -84,10 +84,21 @@ function Cursore() {
       el.classList.toggle('h-cursore-su', !!e.target.closest?.('a, button, [data-cursore]'))
       if (!frame) frame = requestAnimationFrame(giro)
     }
+    // Sopra un video di Instagram (iframe) il mouse non arriva più alla pagina: il cerchio resterebbe bloccato all'ingresso, quindi si nasconde
+    const fuori = (e) => {
+      if (!e.relatedTarget || e.relatedTarget.tagName === 'IFRAME') el.classList.remove('h-cursore-visibile')
+    }
+    // Se il video compare proprio sotto il mouse (dopo "Carica il video") non arriva nessun evento: si controlla ogni tanto cosa c'è sotto il cerchio
+    const controllo = setInterval(() => {
+      if (el.classList.contains('h-cursore-visibile') && document.elementFromPoint(x, y)?.tagName === 'IFRAME') el.classList.remove('h-cursore-visibile')
+    }, 150)
     window.addEventListener('pointermove', muovi)
+    document.addEventListener('mouseout', fuori)
     giro()
     return () => {
+      clearInterval(controllo)
       window.removeEventListener('pointermove', muovi)
+      document.removeEventListener('mouseout', fuori)
       cancelAnimationFrame(frame)
     }
   }, [])
@@ -923,7 +934,7 @@ function PaginaChiaro() {
       {/* Assistente AI: acceso solo dove VITE_ASSISTENTE è impostata (online lo accende il deploy) */}
       {ASSISTENTE_ATTIVO && <AssistenteChiaro />}
       <ContattiChiaro />
-      <TornaSuChiaro />
+      <WhatsAppChiaro />
       {/* {fase === 'fatto' && !ridotto && (
         <Suspense fallback={null}>
           <FumoChiaro />
