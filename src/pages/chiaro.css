@@ -107,7 +107,7 @@
 /* --------------------------------------------------------------- Scena ---- */
 /* La pagina è alta 280vh: la scena resta ferma e lo scroll muove cubo e nomi */
 .h-corsa {
-  height: 420vh; /* più scroll: il cubo mostra sei facce (Web, ritratto, Video, Grafica, Social, logo) */
+  height: 318vh; /* il cubo mostra cinque facce (Web, ritratto, Video, Grafica, Social); finito Social la pagina scende (vedi Chiaro.jsx) */
   position: relative;
   transform-origin: 50% 50vh;
   transition: transform 3.4s cubic-bezier(0.4, 0, 0.2, 1);

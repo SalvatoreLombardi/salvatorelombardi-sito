@@ -723,7 +723,9 @@ function PaginaChiaro() {
     setFaccia(n)
   }
   const ridotto = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  // La corsa dura quanto serve ad arrivare su "Social" (0,68 del percorso di prima): oltre, la pagina scende
+  const { scrollYProgress: corsaGrezza } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const scrollYProgress = useTransform(corsaGrezza, [0, 1], [0, 0.68])
   const fermo = useMotionValue(0)
   const p = ridotto ? fermo : scrollYProgress // con "riduci movimento" lo scroll non muove niente
 

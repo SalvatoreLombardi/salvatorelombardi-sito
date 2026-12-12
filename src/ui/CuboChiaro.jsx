@@ -32,35 +32,47 @@ function texturaParola(parola) {
 }
 
 /** Faccia con titolo e testo, per il "Chi sono": il corpo si rimpicciolisce finché sta nel quadrato. */
-function texturaTesto({ titolo, corpo }) {
+function texturaTesto({ titolo, corpo }, tutti) {
+  // Sul telefono il cubo è piccolo: il testo usa più larghezza della faccia e parte da un corpo più grande
+  const telefono = window.matchMedia('(max-width: 760px)').matches
   const lato = 1024
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = lato
   const c = canvas.getContext('2d')
   c.fillStyle = '#ece9e1'
   c.textBaseline = 'alphabetic'
-  const margine = 90
-  const larghezza = 680 // colonna stretta, come un giornale
+  const margine = telefono ? 72 : 90
+  const larghezza = telefono ? lato - margine * 2 - 10 : 680 // computer: colonna stretta, come un giornale
   const famiglia = '"Inter Variable", Inter, system-ui, sans-serif'
   const altezzaTitolo = 200
   const disponibile = lato - margine * 2 - altezzaTitolo - 40
-  let corpoPx = 34
-  let righe = []
-  for (; corpoPx >= 22; corpoPx -= 2) {
-    c.font = `400 ${corpoPx}px ${famiglia}`
-    if ('letterSpacing' in c) c.letterSpacing = `${corpoPx * 0.1}px`
-    righe = []
+  // Spezza il testo in righe a una certa grandezza
+  const spezza = (testo, px) => {
+    c.font = `400 ${px}px ${famiglia}`
+    if ('letterSpacing' in c) c.letterSpacing = `${px * 0.1}px`
+    const out = []
     let riga = ''
-    for (const parola of corpo.split(' ')) {
+    for (const parola of testo.split(' ')) {
       const prova = riga ? `${riga} ${parola}` : parola
       if (c.measureText(prova.toUpperCase()).width > larghezza && riga) {
-        righe.push(riga)
+        out.push(riga)
         riga = parola
       } else riga = prova
     }
-    righe.push(riga)
-    if (righe.length * corpoPx * 1.75 <= disponibile) break
+    out.push(riga)
+    return out
   }
+  // La grandezza più grande con cui il testo sta nel quadrato
+  const grandezzaPer = (testo) => {
+    let px = telefono ? 54 : 34
+    for (; px > (telefono ? 26 : 22); px -= 2) {
+      if (spezza(testo, px).length * px * 1.75 <= disponibile) break
+    }
+    return px
+  }
+  // Su tutte le facce il testo ha la stessa grandezza: quella che sta anche nella faccia più lunga
+  const corpoPx = Math.min(...(tutti?.length ? tutti : [{ corpo }]).map((t) => grandezzaPer(t.corpo)))
+  const righe = spezza(corpo, corpoPx)
   // Titolo in alto e sotto la colonna di testo
   const altezzaBlocco = altezzaTitolo + 40 + righe.length * corpoPx * 1.75
   const y0 = Math.max(margine - 20, (lato - altezzaBlocco) / 2)
@@ -142,7 +154,6 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
     const home = new THREE.Group()
     interno.add(home)
     const gruppoTesti = new THREE.Group()
-    gruppoTesti.scale.setScalar(0.0001)
     gruppoTesti.visible = false
     interno.add(gruppoTesti)
 
@@ -162,11 +173,13 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
         depthWrite: false,
       }),
     )
+    vetro.renderOrder = 3 // il vetro si disegna dopo le facce, sempre
     gruppo.add(vetro)
 
     // Spigoli sottili del vetro: su fondo chiaro servono a farlo leggere
     const matSpigoli = new THREE.LineBasicMaterial({ color: 0x0b0c0e, transparent: true, opacity: 0.22 })
     const spigoli = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.3, 2.3, 2.3)), matSpigoli)
+    spigoli.renderOrder = 4
     gruppo.add(spigoli)
 
     // Nucleo nero
@@ -178,11 +191,10 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
 
     const dispose = []
     let annullato = false
-    // Facce che si scambiano mentre sono girate di spalle: Web → Social (sul lato destro), ritratto → logo (davanti)
+    // Facce che si scambiano mentre sono girate di spalle: Web → Social
     let matWeb = null
     let matSocial = null
     let matRitratto = null
-    let matLogo = null
 
     // Ritratto sulla faccia davanti, parole sulle altre
     const caricaFacce = async () => {
@@ -231,6 +243,7 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
         const mat = new THREE.MeshStandardMaterial({
           map: tex,
           transparent: true,
+          depthWrite: false,
           roughness: 0.32,
           metalness: 0.25,
         })
@@ -248,12 +261,12 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
         { p: [-0.756, 0, 0], r: [0, -Math.PI / 2, 0] },
         { p: [0, 0.756, 0], r: [-Math.PI / 2, 0, 0] },
       ]
-      // Giro completo: Web → ritratto → Video → Grafica → Social → logo. Quattro lati: Web (destra), ritratto (davanti),
+      // Giro completo: Web → ritratto → Video → Grafica → Social. Quattro lati: Web (destra), ritratto (davanti),
       // Video (sinistra), Grafica (dietro); l'ultima parte del giro riporta davanti il lato di Web (diventato Social)
-      // e poi quello del ritratto (diventato logo): i cambi avvengono quando quel lato è girato di spalle.
+      // Il cambio da Web a Social avviene quando quel lato è girato di spalle.
       facce.slice(0, 3).forEach((parola, i) => {
         const tex = texturaParola(parola)
-        const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })
+        const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false })
         dispose.push(tex, mat)
         if (i === 0) matWeb = mat
         const piano = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 1.46), mat)
@@ -263,26 +276,13 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
       })
       if (facce[3]) {
         const tex = texturaParola(facce[3])
-        matSocial = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, toneMapped: false })
+        matSocial = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0, toneMapped: false })
         dispose.push(tex, matSocial)
         const piano = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 1.46), matSocial)
         piano.position.set(posizioni[0].p[0] + 0.002, 0, 0)
         piano.rotation.set(...posizioni[0].r)
         home.add(piano)
       }
-      // L'interruttore disegnato a matita dell'ingresso (identico, linee chiare su fondo trasparente) sul lato del ritratto
-      new THREE.TextureLoader().load('/interruttore-cubo.png', (tex) => {
-        if (annullato) return tex.dispose()
-        tex.colorSpace = THREE.SRGBColorSpace
-        tex.anisotropy = 8
-        matLogo = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, toneMapped: false })
-        dispose.push(tex, matLogo)
-        const alto = 1.2
-        const logo = new THREE.Mesh(new THREE.PlaneGeometry(alto * (tex.image.width / tex.image.height), alto), matLogo)
-        logo.position.set(0, 0, 0.758)
-        home.add(logo)
-      })
-
       // Testi del "Chi sono": una faccia per testo, davanti / destra / dietro / sinistra
       const postiTesti = [
         { p: [0, 0, 0.756], r: [0, 0, 0] },
@@ -291,8 +291,8 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
         posizioni[2],
       ]
       testi.slice(0, 4).forEach((t, i) => {
-        const tex = texturaTesto(t)
-        const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })
+        const tex = texturaTesto(t, testi.slice(0, 4))
+        const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false })
         dispose.push(tex, mat)
         const piano = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 1.46), mat)
         piano.position.set(...postiTesti[i].p)
@@ -306,6 +306,8 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
     // Parte già con "Web" davanti: nessun salto al primo fotogramma
     let rotY = ridotto ? -0.28 : -Math.PI / 2 - 0.28 // parte con Web davanti
     let eraAperto = false
+    let sHome = 1 // quanto sono grandi le facce della home (1 = intere)
+    let sTesti = 0 // quanto sono grandi le facce del "Chi sono"
     const GIRO = Math.PI * 2
     let giroBase = 0
     gruppo.rotation.y = rotY
@@ -349,16 +351,13 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
       // poi continua verso le altre facce. Senza movimento (riduci movimento) parte dal ritratto.
       const sm = THREE.MathUtils.smoothstep
       const aperto = !!apertoRef?.current
-      // Cinque scatti di un quarto di giro, con una pausa su ogni faccia: Web → ritratto → Video → Grafica → Social → logo (resta fermo sul logo fino alla fine)
-      const scatti = sm(p, 0.02, 0.14) + sm(p, 0.19, 0.31) + sm(p, 0.36, 0.48) + sm(p, 0.53, 0.65) + sm(p, 0.7, 0.82)
+      // Cinque scatti di un quarto di giro, con una pausa su ogni faccia: Web → ritratto → Video → Grafica → Social (arrivato su Social la pagina riprende a scendere)
+      const scatti = sm(p, 0.02, 0.14) + sm(p, 0.19, 0.31) + sm(p, 0.36, 0.48) + sm(p, 0.53, 0.65)
       const angolo = ridotto ? 0 : -Math.PI / 2 + (Math.PI / 2) * scatti
       if (!ridotto) {
         const aSocial = sm(p, 0.32, 0.35) // il lato di Web è di spalle (Video davanti)
-        const aLogo = sm(p, 0.49, 0.52) // il lato del ritratto è di spalle (Grafica davanti)
         if (matWeb) matWeb.opacity = 1 - aSocial
         if (matSocial) matSocial.opacity = aSocial
-        if (matRitratto) matRitratto.opacity = 1 - aLogo
-        if (matLogo) matLogo.opacity = aLogo
       }
       // Aperto "Chi sono": il cubo si raddrizza (quasi di fronte) così il testo sta dentro il suo riquadro
       const faccia = facciaRef?.current ?? 0
@@ -388,12 +387,14 @@ export default function CuboChiaro({ progresso, apertoRef, facciaRef, testi = []
       // Aperto, il nucleo si allarga fin quasi al vetro: le facce con il testo diventano grandi
       interno.scale.setScalar(interno.scale.x + ((aperto ? 1.4 : 1) - interno.scale.x) * 0.08)
       // Il nucleo resta: cambiano solo ritratto/parole (home) e testi del "Chi sono"
-      const sHome = home.scale.x + ((aperto ? 0 : 1) - home.scale.x) * 0.12
-      home.scale.setScalar(Math.max(sHome, 0.0001))
+      // Le facce si rimpiccioliscono e si ingrandiscono ognuna sul proprio posto (non tutte verso il centro: finirebbero
+      // dentro il nucleo e comparirebbero di colpo, con lampi dove due facce si sovrappongono)
+      sHome += ((aperto ? 0 : 1) - sHome) * 0.12
       home.visible = sHome > 0.02
-      const sTesti = gruppoTesti.scale.x + ((aperto ? 1 : 0) - gruppoTesti.scale.x) * 0.12
-      gruppoTesti.scale.setScalar(Math.max(sTesti, 0.0001))
+      if (home.visible) for (const f of home.children) { f.scale.setScalar(Math.max(sHome, 0.0001)); f.renderOrder = 1 }
+      sTesti += ((aperto ? 1 : 0) - sTesti) * 0.12
       gruppoTesti.visible = sTesti > 0.02
+      if (gruppoTesti.visible) for (const f of gruppoTesti.children) { f.scale.setScalar(Math.max(sTesti, 0.0001)); f.renderOrder = 2 } // ordine fisso: niente scambi di strato tra facce che si sovrappongono
 
       renderer.render(scena, camera)
     }
