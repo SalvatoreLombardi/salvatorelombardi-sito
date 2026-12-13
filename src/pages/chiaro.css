@@ -968,6 +968,7 @@
   .h-lv { display: block; margin-bottom: 12vh; }
   .h-lv-titolo { font-size: 11vw; text-align: left !important; white-space: normal; transform: none !important; }
   .h-lv-cornice { aspect-ratio: 4 / 3; }
+  .h-lv-cornice:has(.h-lv-foto-intera) { aspect-ratio: 1560 / 974; }
   .h-lv-info { margin-top: 18px; padding: 0 !important; }
 }
 
