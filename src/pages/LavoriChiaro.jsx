@@ -140,6 +140,8 @@ function ConfrontoStili() {
 }
 
 // Alcuni loghi sono quadrati con molto bianco intorno: si ingrandiscono per riempire meglio la cornice
+// Schede con un'immagine già pronta (mockup) al posto del logo
+const FOTO_INTERA = ['ottica-mati', 'le-terrazze-sul-mondo']
 const INGRANDISCI_LOGO = { 'le-terrazze-sul-mondo': 1.22 }
 
 /** Anteprima: logo su colore di sfondo, come nelle card del sito scuro. */
@@ -147,6 +149,9 @@ function Anteprima({ lavoro }) {
   if (lavoro.confronto) return <ConfrontoStili />
 
   if (lavoro.effetto === 'bolle') return <LogoConBolle lavoro={lavoro} />
+  if (FOTO_INTERA.includes(lavoro.id) && lavoro.immagine) {
+    return <img className="h-lv-foto h-lv-foto-intera" src={lavoro.immagine} alt={lavoro.titolo} loading="lazy" />
+  }
   if (lavoro.logo) {
     return (
       <div className={`h-lv-logo ${lavoro.mascotte ? 'h-lv-logo-mascotte' : ''} ${INGRANDISCI_LOGO[lavoro.id] ? 'h-lv-logo-grande' : ''}`} style={{ backgroundColor: lavoro.sfondo }}>
@@ -160,7 +165,7 @@ function Anteprima({ lavoro }) {
       </div>
     )
   }
-  return lavoro.immagine ? <img className={['ottica-mati', 'le-terrazze-sul-mondo'].includes(lavoro.id) ? 'h-lv-foto h-lv-foto-intera' : 'h-lv-foto'} src={lavoro.immagine} alt={lavoro.titolo} loading="lazy" /> : null
+  return lavoro.immagine ? <img className="h-lv-foto" src={lavoro.immagine} alt={lavoro.titolo} loading="lazy" /> : null
 }
 
 function Lavoro({ lavoro, indice, apri }) {
