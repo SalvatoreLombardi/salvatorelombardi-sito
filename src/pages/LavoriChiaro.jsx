@@ -160,7 +160,7 @@ function Anteprima({ lavoro }) {
       </div>
     )
   }
-  return lavoro.immagine ? <img className={lavoro.id === 'ottica-mati' ? 'h-lv-foto h-lv-foto-intera' : 'h-lv-foto'} src={lavoro.immagine} alt={lavoro.titolo} loading="lazy" /> : null
+  return lavoro.immagine ? <img className={['ottica-mati', 'le-terrazze-sul-mondo'].includes(lavoro.id) ? 'h-lv-foto h-lv-foto-intera' : 'h-lv-foto'} src={lavoro.immagine} alt={lavoro.titolo} loading="lazy" /> : null
 }
 
 function Lavoro({ lavoro, indice, apri }) {
